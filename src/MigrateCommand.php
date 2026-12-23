@@ -9,6 +9,7 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\Finder\Finder;
+use Symfony\Component\Process\Process;
 
 class MigrateCommand extends Command
 {
@@ -87,7 +88,7 @@ class MigrateCommand extends Command
                 $output->writeln("<info>Moving <comment>{$oldPathWithoutBase}</comment> to <comment>{$newPathWithoutBase}</comment></info>");
 
                 if ($useGit) {
-                    exec("git mv {$oldPath} {$newPath}");
+                    $this->gitMove($oldPath, $newPath);
                 } else {
                     rename($oldPath, $newPath);
                 }
@@ -144,8 +145,8 @@ class MigrateCommand extends Command
                 $output->writeln("<info>Moving <comment>{$oldPathWithoutBase}</comment> to <comment>{$newPathWithoutBase}</comment>.</info>");
 
                 if ($useGit) {
-                    exec("git mv {$oldPath} {$oldPath}-bak");
-                    exec("git mv {$oldPath}-bak {$newPath}");
+                    $this->gitMove($oldPath, "{$oldPath}-bak");
+                    $this->gitMove("{$oldPath}-bak", $newPath);
                 } else {
                     rename($oldPath, $newPath);
                 }
@@ -178,6 +179,14 @@ EOF
         );
 
         return Command::SUCCESS;
+    }
+
+    /**
+     * Move a file or directory with Git.
+     */
+    protected function gitMove(string $oldPath, string $newPath): void
+    {
+        (new Process(['git', 'mv', '--', $oldPath, $newPath], timeout: null))->mustRun();
     }
 
     /**
