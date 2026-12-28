@@ -1,6 +1,7 @@
 {
   "name": "alleyinteractive/wp-to-psr-4",
   "description": "Migrate a WordPress-style code base to PSR-4 file structure.",
+  "version": "1.0.5",
   "license": "GPL-2.0-or-later",
   "type": "project",
   "authors": [{
