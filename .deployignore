@@ -8,3 +8,4 @@ build
 .github
 /tests
 phpunit.xml
+CLAUDE.md

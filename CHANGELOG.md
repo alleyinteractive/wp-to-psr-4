@@ -8,10 +8,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## 1.0.5 - 2026-12-28
 
 - Pass file and directory paths to `git mv` as separate arguments, so paths with spaces or special characters are handled properly. The migration now stops if `git mv` fails.
+- Report the released version from `--version` instead of always printing `0.0.1`.
 
-## 1.0.3 - 2024-09-03
+## 1.0.4 - 2024-09-04
 
 - Add support for migrating a trait to PSR-4 properly.
+
+## 1.0.3 - 2024-08-05
+
+- Re-release of 1.0.2 to fix the phar build.
 
 ## 1.0.2 - 2024-08-05
 
