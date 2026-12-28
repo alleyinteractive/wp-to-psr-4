@@ -1,0 +1,11 @@
+/vendor/
+.vscode/
+composer.lock
+.phpunit.result.cache
+.DS_Store
+build
+.phpunit.cache
+.github
+/tests
+phpunit.xml
+CLAUDE.md

@@ -53,6 +53,13 @@ times and accepts glob patterns.
 
 Do not run `git mv` on the files. Will only make changes to the file system.
 
+## Releasing
+
+Releases are managed by [action-release](https://github.com/alleyinteractive/action-release).
+To cut one, open a pull request that updates `version` in `composer.json` and adds
+a matching `## X.Y.Z - YYYY-MM-DD` heading to `CHANGELOG.md`. Merging it to
+`develop` tags the version, publishes the release, and attaches the phar.
+
 ## Credits
 
 This project is actively maintained by [Alley
