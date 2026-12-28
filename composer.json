@@ -9,7 +9,7 @@
     "email": "sean@alley.com"
   }],
   "require": {
-    "php": "^8.2|^8.3",
+    "php": "^8.3",
     "symfony/console": "^6.0|^7.0",
     "symfony/process": "^6.0|^7.0",
     "symfony/finder": "^6.0|^7.0",
